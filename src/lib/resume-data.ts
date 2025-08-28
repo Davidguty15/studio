@@ -8,11 +8,11 @@ export const resumeData = {
    * Personal information for the resume header.
    */
   personalInfo: {
-    name: "Carlos Sánchez",
+    name: "David Gutierrez",
     title: "Desarrollador Full-Stack",
-    email: "carlos.sanchez@email.com",
-    phone: "+34 123 456 789",
-    location: "Madrid, España",
+    email: "david1515.org@gmail.com",
+    phone: "+57 3135029827",
+    location: "Rionegro-Antioquia, Colombia",
     avatar: "https://picsum.photos/128/128",
     dataAiHint: "man portrait",
     summary:
