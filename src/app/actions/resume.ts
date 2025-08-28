@@ -1,24 +1,42 @@
+/**
+ * @file src/app/actions/resume.ts
+ * @description This file contains the server action for getting AI skill suggestions.
+ * It validates the form data, calls the Genkit flow, and returns the state to the client component.
+ */
 "use server";
 
 import { suggestSkills } from "@/ai/flows/suggest-skills";
 import { z } from "zod";
 
+/**
+ * Schema for validating the form data from the skills suggester.
+ */
 const FormSchema = z.object({
   jobRoles: z.string(),
   education: z.string(),
 });
 
+/**
+ * Defines the shape of the state object returned by the server action.
+ */
 type State = {
   message: string;
   suggestions: string[];
   error: boolean;
 };
 
+/**
+ * A server action to get skill suggestions from the AI.
+ * @param {State} prevState The previous state of the form.
+ * @param {FormData} formData The form data submitted by the user.
+ * @returns {Promise<State>} The new state with suggestions or an error message.
+ */
 export async function getSkillSuggestions(
   prevState: State,
   formData: FormData
 ): Promise<State> {
   try {
+    // Validate the form data
     const parsed = FormSchema.safeParse({
       jobRoles: formData.get("jobRoles"),
       education: formData.get("education"),
@@ -32,6 +50,7 @@ export async function getSkillSuggestions(
       };
     }
 
+    // Process the input strings into arrays
     const jobRolesArray = parsed.data.jobRoles
       .split("\n")
       .filter((r) => r.trim() !== "");
@@ -48,6 +67,7 @@ export async function getSkillSuggestions(
       };
     }
 
+    // Call the Genkit flow to get skill suggestions
     const result = await suggestSkills({
       jobRoles: jobRolesArray,
       education: educationArray,
@@ -61,6 +81,7 @@ export async function getSkillSuggestions(
       };
     }
 
+    // Return the successful state
     return {
       message: "¡Sugerencias generadas con éxito!",
       suggestions: result.suggestedSkills,
@@ -68,6 +89,7 @@ export async function getSkillSuggestions(
     };
   } catch (e) {
     console.error(e);
+    // Return the error state
     return {
       message: "Ocurrió un error en el servidor. Por favor, inténtalo de nuevo más tarde.",
       suggestions: [],

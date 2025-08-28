@@ -1,6 +1,14 @@
+/**
+ * @file src/components/resume/Section.tsx
+ * @description A reusable component for creating sections in the resume.
+ * It provides a consistent layout with a title and an icon.
+ */
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Props for the Section component.
+ */
 type SectionProps = {
   id: string;
   className?: string;
@@ -9,6 +17,11 @@ type SectionProps = {
   icon: ReactNode;
 };
 
+/**
+ * Renders a generic section with a title and icon.
+ * @param {SectionProps} props The props for the component.
+ * @returns {JSX.Element} The rendered section.
+ */
 export function Section({
   id,
   className,

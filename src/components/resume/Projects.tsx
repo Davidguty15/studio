@@ -1,3 +1,8 @@
+/**
+ * @file src/components/resume/Projects.tsx
+ * @description This component renders the projects section of the resume.
+ * It displays a grid of project cards, each with an image, title, description, technologies, and a link.
+ */
 import Image from "next/image";
 import { Code, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +16,9 @@ import {
 } from "@/components/ui/card";
 import { Section } from "./Section";
 
+/**
+ * Props for the Projects component.
+ */
 type ProjectsProps = {
   data: {
     title: string;
@@ -22,6 +30,11 @@ type ProjectsProps = {
   }[];
 };
 
+/**
+ * Renders the projects section with a grid of cards.
+ * @param {ProjectsProps} props The props for the component.
+ * @returns {JSX.Element} The rendered projects section.
+ */
 export function Projects({ data }: ProjectsProps) {
   return (
     <Section id="projects" title="Proyectos" icon={<Code size={24} />}>

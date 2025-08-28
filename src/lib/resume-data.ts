@@ -1,4 +1,12 @@
+/**
+ * @file src/lib/resume-data.ts
+ * @description This file contains the static data for the resume.
+ * In a real-world application, this data might come from a CMS or a database.
+ */
 export const resumeData = {
+  /**
+   * Personal information for the resume header.
+   */
   personalInfo: {
     name: "Carlos Sánchez",
     title: "Desarrollador Full-Stack",
@@ -15,6 +23,9 @@ export const resumeData = {
       website: "https://carlossanchez.dev",
     },
   },
+  /**
+   * Work experience details.
+   */
   experience: [
     {
       title: "Desarrollador de Software Senior",
@@ -40,6 +51,9 @@ export const resumeData = {
       ],
     },
   ],
+  /**
+   * Educational background.
+   */
   education: [
     {
       institution: "Universidad Politécnica de Madrid",
@@ -54,6 +68,9 @@ export const resumeData = {
       endDate: "2017",
     },
   ],
+  /**
+   * List of technical and soft skills.
+   */
   skills: [
     "JavaScript",
     "TypeScript",
@@ -70,6 +87,9 @@ export const resumeData = {
     "Metodologías Ágiles",
     "REST APIs",
   ],
+  /**
+   * A list of projects to showcase.
+   */
   projects: [
     {
       title: "Plataforma de Gestión de Proyectos",

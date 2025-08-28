@@ -1,3 +1,8 @@
+/**
+ * @file src/components/resume/SkillsSuggester.tsx
+ * @description A client component that provides a UI for getting AI-powered skill suggestions.
+ * It uses a server action to call a Genkit flow.
+ */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -26,11 +31,18 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 
+/**
+ * Props for the SkillsSuggester component.
+ */
 type SkillsSuggesterProps = {
   jobRoles: string[];
   education: string[];
 };
 
+/**
+ * A submit button that shows a loading state.
+ * @returns {JSX.Element} The rendered submit button.
+ */
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -45,6 +57,11 @@ function SubmitButton() {
   );
 }
 
+/**
+ * Renders a dialog to get AI skill suggestions.
+ * @param {SkillsSuggesterProps} props The props for the component.
+ * @returns {JSX.Element} The rendered dialog component.
+ */
 export function SkillsSuggester({
   jobRoles,
   education,
@@ -55,6 +72,10 @@ export function SkillsSuggester({
 
   const [copiedSkill, setCopiedSkill] = useState<string | null>(null);
 
+  /**
+   * Copies a skill to the clipboard and shows a toast notification.
+   * @param {string} skill The skill to copy.
+   */
   const handleCopy = (skill: string) => {
     navigator.clipboard.writeText(skill);
     setCopiedSkill(skill);
@@ -65,6 +86,7 @@ export function SkillsSuggester({
     setTimeout(() => setCopiedSkill(null), 2000);
   };
 
+  // Effect to show a toast message on error
   useEffect(() => {
     if (state.message && state.error) {
       toast({
@@ -117,6 +139,7 @@ export function SkillsSuggester({
           <SubmitButton />
         </form>
 
+        {/* Display suggested skills */}
         {state.suggestions.length > 0 && (
           <div className="mt-6">
             <h3 className="font-semibold">Habilidades Sugeridas:</h3>
@@ -125,7 +148,7 @@ export function SkillsSuggester({
                 <Badge
                   key={skill}
                   variant="default"
-                  className="cursor-pointer px-3 py-1 text-sm"
+                  className="cursor-pointer px-3 py-1 text-sm group"
                   onClick={() => handleCopy(skill)}
                 >
                   {skill}

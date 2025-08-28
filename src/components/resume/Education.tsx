@@ -1,3 +1,8 @@
+/**
+ * @file src/components/resume/Education.tsx
+ * @description This component renders the education section of the resume.
+ * It displays a list of educational qualifications with institution, degree, and dates.
+ */
 import { GraduationCap } from "lucide-react";
 import {
   Card,
@@ -7,6 +12,9 @@ import {
 } from "@/components/ui/card";
 import { Section } from "./Section";
 
+/**
+ * Props for the Education component.
+ */
 type EducationProps = {
   data: {
     institution: string;
@@ -16,6 +24,11 @@ type EducationProps = {
   }[];
 };
 
+/**
+ * Renders the education section of the resume.
+ * @param {EducationProps} props The props for the component.
+ * @returns {JSX.Element} The rendered education section.
+ */
 export function Education({ data }: EducationProps) {
   return (
     <Section id="education" title="Educación" icon={<GraduationCap size={24} />}>

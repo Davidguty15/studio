@@ -1,3 +1,9 @@
+/**
+ * @file src/components/resume/Header.tsx
+ * @description This component renders the header of the resume, including personal
+ * information, social links, and a download button.
+ * It's a Client Component because it uses the `window.print()` browser API.
+ */
 "use client";
 
 import Image from "next/image";
@@ -13,6 +19,9 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
+/**
+ * Props for the Header component.
+ */
 type HeaderProps = {
   data: {
     name: string;
@@ -31,7 +40,15 @@ type HeaderProps = {
   };
 };
 
+/**
+ * Renders the resume header.
+ * @param {HeaderProps} props The props for the component.
+ * @returns {JSX.Element} The rendered header.
+ */
 export function Header({ data }: HeaderProps) {
+  /**
+   * Handles the print action when the download button is clicked.
+   */
   const handlePrint = () => {
     window.print();
   };
@@ -52,6 +69,7 @@ export function Header({ data }: HeaderProps) {
             {data.name}
           </h1>
           <p className="mt-2 text-xl text-muted-foreground">{data.title}</p>
+          {/* Contact Information */}
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <a
               href={`mailto:${data.email}`}
@@ -68,9 +86,11 @@ export function Header({ data }: HeaderProps) {
               {data.phone}
             </a>
           </div>
+          {/* Professional Summary */}
           <p className="mt-4 text-base text-muted-foreground">{data.summary}</p>
         </div>
       </div>
+      {/* Action buttons (socials and download) */}
       <div className="no-print flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex gap-3">
           <Button asChild variant="outline" size="icon">
